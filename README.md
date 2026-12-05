@@ -6,7 +6,7 @@ This is an automated computer-vision pipeline written in Python (`OpenCV` + `Num
 
 ## 1. Methodology
 
-1. **Scale Normalization (`load_and_normalize`)**: Input scans are proportionally resized to a standardized working resolution (`600px` max dimension) so geometric thresholds generalize reliably across different image resolutions and cartridge calibers (e.g., 9mm Luger, .40 S&W, .45 ACP).
+1. **Scale Normalization (`load_and_normalize`)**: Input scans are proportionally resized to a standardized working resolution (`1200 x 600px` max dimension) so geometric thresholds generalize reliably across different image resolutions and cartridge calibers (e.g., 9mm Luger, .40 S&W, .45 ACP).
 2. **Illumination & Glare Conditioning (`enhance_contrast`)**: Contrast Limited Adaptive Histogram Equalization (CLAHE) and median filtering suppress specular metallic glare while preserving fine breech-face toolmarks and striation edges.
 3. **Primer Boundary Detection (`detect_primer_circle`)**: A tuned Hough Circle Transform locates the circular primer cup boundary, backed by a centered geometric prior fallback if lighting obscures the primer-pocket seam.
 4. **Hierarchical Region Segmentation (`segment_regions`)**:
@@ -51,11 +51,11 @@ python -m pip install -r requirements.txt
 
 ### Execution
 
-1. Place sample cartridge case head images (`.jpg`, `.png`, `.tif`) inside the `input_images/` folder.
+1. (optional) Place sample cartridge case head images (`.jpg`, `.png`, `.tif`) inside the `input_images/` folder. I have provided 5 sample images courtesy of the US NBTRD database (https://tsapps.nist.gov/NRBTD/) of varying caliber sizes (3 of them are 9mm). You may also clear the `output_images/` folder if you prefer a clean scan (new execution will overwrite the previous images) or you may use your own case head scans in the `input_images/` folder.
 2. Run the segmentation pipeline:
 
 ```bash
-python src/mask_cartridge.py --input input_images --output output_images
+python mask_cartridge.py --input input_images --output output_images
 ```
 
 3. Inspect the generated side-by-side comparison images in `output_images/`.
